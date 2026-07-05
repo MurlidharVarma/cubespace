@@ -54,47 +54,6 @@
   display: block;
 }
 
-.reticle {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.reticle-grid {
-  width: min(56%, 56dvh);
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  border: 2.5px solid var(--cs-accent);
-  border-radius: 14px;
-  padding: 4px;
-  box-shadow: 0 0 0 9999px rgb(0 0 0 / 25%);
-
-  span {
-    border: 1.5px dashed rgb(34 211 238 / 45%);
-    border-radius: 6px;
-  }
-}
-
-.privacy-pill {
-  position: absolute;
-  top: var(--sp-3);
-  left: var(--sp-3);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: rgb(6 8 18 / 70%);
-  color: var(--cs-success);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  border-radius: var(--radius-full);
-  padding: 0.25rem 0.6rem;
-  backdrop-filter: blur(6px);
-}
-
 .torch {
   position: absolute;
   top: var(--sp-3);
@@ -183,7 +142,7 @@
 
 // ---- Review / method ----
 .review-actions,
-.done-actions {
+.solved-actions {
   display: flex;
   gap: var(--sp-3);
   flex-wrap: wrap;
@@ -301,7 +260,9 @@
 }
 
 // ---- Done ----
-.done {
+// Named distinctly: a bare `.done` here would also hit the scan-progress
+// dots and stage chips that use `done` as a state class.
+.solved-screen {
   min-height: 50dvh;
   display: grid;
   place-content: center;
@@ -310,6 +271,6 @@
   text-align: center;
 }
 
-.done h1 {
+.solved-screen h1 {
   font-size: var(--text-hero);
 }

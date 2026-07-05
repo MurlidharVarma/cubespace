@@ -28,10 +28,10 @@
     </div>
 
     <cs-card class="privacy">
-      <h3>🔒 Your camera stays private</h3>
+      <h3>🔒 Processed on your device</h3>
       <p class="text-soft">
-        Only the cube is ever shown on screen — everything else is blacked out, and no video
-        leaves your device. Ever.
+        The camera feed is analyzed right here in your browser — no video or images are ever
+        uploaded or leave your device.
       </p>
     </cs-card>
 
@@ -62,19 +62,6 @@
       @if (mode() === 'guiding') {
         <cs-ar-arrow [move]="currentMove()" [region]="overlayRegion()" />
       }
-      @if (mode() === 'scanning') {
-        <div class="reticle" aria-hidden="true">
-          <div class="reticle-grid">
-            @for (i of [0, 1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <span></span>
-            }
-          </div>
-        </div>
-      }
-      <div class="privacy-pill">
-        <cs-icon name="check" [size]="12" />
-        Background hidden
-      </div>
       @if (camera.torchAvailable()) {
         <button
           type="button"
@@ -276,10 +263,10 @@
 
   <!-- ================= Done ================= -->
   @if (mode() === 'done') {
-    <div class="done">
+    <div class="solved-screen">
       <h1>Solved! 🎉</h1>
       <p class="text-soft">That cube didn't stand a chance. Want to get faster?</p>
-      <div class="done-actions">
+      <div class="solved-actions">
         <a csButton variant="primary" size="lg" routerLink="/algorithms">
           Explore the algorithm library
         </a>

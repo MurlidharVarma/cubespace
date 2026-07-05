@@ -149,6 +149,7 @@ export class ArPage {
 
   private samples54: (Rgb | null)[] = new Array(54).fill(null);
   private lastPatches: Rgb[] | null = null;
+  private trackedRegion?: Region;
   private stopFrames?: () => void;
   private sampleCanvas?: HTMLCanvasElement;
   private calibration: Calibration | null = null;
@@ -198,26 +199,19 @@ export class ArPage {
       return;
     }
 
-    // Region: fixed reticle while scanning; detection-driven while guiding.
-    const reticle = this.reticleRegion(vw, vh);
-    let region = reticle;
-    if (this.mode() === 'guiding' && this.frameCount % 3 === 0) {
+    // Track the cube anywhere in the frame; fall back to a centered box.
+    if (this.frameCount % 2 === 0) {
       const detected = this.detection.detect(video);
-      if (detected && detected.confidence > 0.25) {
-        region = this.clampRegion(detected, vw, vh);
-      }
+      this.trackedRegion =
+        detected && detected.confidence > 0.2
+          ? this.clampRegion(detected, vw, vh)
+          : undefined;
     }
+    const region = this.trackedRegion ?? this.reticleRegion(vw, vh);
 
-    // ---- Privacy mask: black background, only the cube region drawn. ----
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, vw, vh);
-    ctx.save();
-    const radius = Math.min(region.width, region.height) * 0.1;
-    ctx.beginPath();
-    ctx.roundRect(region.x, region.y, region.width, region.height, radius);
-    ctx.clip();
+    // Full camera frame (no masking), with the tracking box drawn on top.
     ctx.drawImage(video, 0, 0);
-    ctx.restore();
+    this.drawTrackingBox(ctx, region, !!this.trackedRegion);
 
     // Publish region for the arrow overlay (CSS pixel space).
     const rect = canvas.getBoundingClientRect();
@@ -230,10 +224,41 @@ export class ArPage {
     });
 
     if (this.mode() === 'scanning') {
-      this.scanTick(video, reticle);
+      this.scanTick(video, region);
     } else if (this.mode() === 'guiding' && this.frameCount % 4 === 0) {
       this.verifyTick(video, region);
     }
+  }
+
+  /** Tracking box + 3x3 sampling grid, drawn straight onto the feed. */
+  private drawTrackingBox(
+    ctx: CanvasRenderingContext2D,
+    region: Region,
+    locked: boolean,
+  ): void {
+    const { x, y, width: w, height: h } = region;
+    ctx.save();
+    ctx.strokeStyle = locked ? 'rgba(34, 211, 238, 0.95)' : 'rgba(34, 211, 238, 0.45)';
+    ctx.lineWidth = Math.max(2, w * 0.012);
+    const r = w * 0.08;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.stroke();
+
+    ctx.setLineDash([w * 0.04, w * 0.035]);
+    ctx.lineWidth = Math.max(1, w * 0.006);
+    ctx.strokeStyle = locked ? 'rgba(34, 211, 238, 0.55)' : 'rgba(34, 211, 238, 0.28)';
+    for (let i = 1; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(x + (w / 3) * i, y);
+      ctx.lineTo(x + (w / 3) * i, y + h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, y + (h / 3) * i);
+      ctx.lineTo(x + w, y + (h / 3) * i);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   private reticleRegion(vw: number, vh: number): Region {

@@ -25,12 +25,16 @@ Run the full pass below in each combination:
 
 ## Pass checklist
 
-### Privacy (every session)
-- [ ] From the moment the feed appears, the background is fully black —
-      only the reticle/cube region shows camera pixels.
-- [ ] This holds during: scanning, face transitions, guidance, and the
-      moment the camera starts (no first-frame flash of full video).
-- [ ] The "Background hidden" pill is visible whenever the feed is.
+### Feed & tracking (every session)
+- [ ] The full camera frame is shown; the cyan tracking box finds the cube
+      wherever it is in the frame and follows it smoothly.
+- [ ] With no cube in view, the box falls back to the centered position
+      and dims; bringing the cube back re-locks within ~1 s.
+- [ ] No video ever leaves the device (all processing is in-browser; the
+      network tab shows no uploads).
+
+> Tip: append `?mock-camera` to the /ar URL to exercise the whole scan UI
+> with a synthetic feed on any machine — no camera needed.
 
 ### Scanning (manual per-face confirmation)
 - [ ] The live 3x3 preview under the feed tracks what the camera sees and

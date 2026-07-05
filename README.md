@@ -11,10 +11,11 @@ guides every turn until it's solved.
   in 3D with step/scrub/speed controls
 - 🧠 Built-in solvers: guidance plans in beginner or CFOP style for any
   scanned or hand-entered cube (validated against thousands of scrambles)
-- 📷 AR solve assistant: scan all six faces with the camera, then follow
-  live 3D arrows; the app detects your moves and advances automatically
-- 🔒 Privacy by construction: the camera feed is never shown beyond the
-  cube region and never leaves the device
+- 📷 AR solve assistant: scan all six faces with the camera (each face
+  confirmed by you before it counts), then follow live 3D arrows; the app
+  tracks the cube anywhere in the frame and advances as you turn
+- 🔒 All camera processing happens in your browser — no video or images
+  ever leave the device
 - 📱 Installable offline-capable PWA, responsive from phones to desktops
 
 ## Development
@@ -35,6 +36,9 @@ To try the camera/AR flow from a phone on your LAN (camera requires HTTPS):
 ```bash
 npx ng serve --host 0.0.0.0 --ssl
 ```
+
+To exercise the scan UI without any camera, open `/ar?mock-camera` — a
+synthetic cube feed drives the whole flow.
 
 See [docs/ar-test-protocol.md](docs/ar-test-protocol.md) for the manual
 device test checklist.

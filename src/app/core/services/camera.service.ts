@@ -81,17 +81,31 @@ export class CameraService {
       return () => undefined;
     }
     let stopped = false;
+    let lastServiced = 0;
+    const serviced = () => {
+      lastServiced = Date.now();
+      callback();
+    };
+    // Heartbeat: keeps frames flowing if the video callback stalls (some
+    // browsers pause rVFC/rAF aggressively, e.g. hidden or embedded tabs).
+    const heartbeat = setInterval(() => {
+      if (!stopped && this.videoElement && Date.now() - lastServiced > 500) {
+        serviced();
+      }
+    }, 400);
+
     if ('requestVideoFrameCallback' in video) {
       const pump = () => {
         if (stopped || !this.videoElement) {
           return;
         }
-        callback();
+        serviced();
         this.frameCallbackId = video.requestVideoFrameCallback(pump);
       };
       this.frameCallbackId = video.requestVideoFrameCallback(pump);
       return () => {
         stopped = true;
+        clearInterval(heartbeat);
         video.cancelVideoFrameCallback(this.frameCallbackId);
       };
     }
@@ -99,12 +113,13 @@ export class CameraService {
       if (stopped || !this.videoElement) {
         return;
       }
-      callback();
+      serviced();
       this.rafId = requestAnimationFrame(pump);
     };
     this.rafId = requestAnimationFrame(pump);
     return () => {
       stopped = true;
+      clearInterval(heartbeat);
       cancelAnimationFrame(this.rafId);
     };
   }

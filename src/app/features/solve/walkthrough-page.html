@@ -1,0 +1,124 @@
+<div class="container page">
+  @if (plan(); as p) {
+    <header class="head">
+      <div>
+        <h1>{{ p.method === 'cfop' ? 'CFOP walkthrough' : 'Beginner walkthrough' }}</h1>
+        <p class="text-soft">
+          Hold your cube <strong>white face down, green facing you</strong> and follow along.
+        </p>
+      </div>
+      <cs-progress-ring [value]="progress()" [size]="56">
+        {{ movesDone() }}/{{ totalMoves() }}
+      </cs-progress-ring>
+    </header>
+
+    <div class="layout">
+      <aside class="stages" aria-label="Solve stages">
+        @for (s of p.stages; track s.id; let i = $index) {
+          <button
+            type="button"
+            class="stage"
+            [class.active]="i === stageIdx()"
+            [class.done]="i < stageIdx()"
+            (click)="jumpToStage(i)"
+          >
+            <span class="stage-num">
+              @if (i < stageIdx()) {
+                <cs-icon name="check" [size]="14" />
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+            <span class="stage-text">
+              <span class="stage-label">{{ s.label }}</span>
+              <span class="stage-count text-faint">{{ s.moves.length }} moves</span>
+            </span>
+          </button>
+        }
+      </aside>
+
+      <section class="main">
+        <div class="viewer">
+          <cs-cube-viewer [cube]="state()" />
+          @if (finished()) {
+            <div class="celebrate">
+              <h2>Solved! 🎉</h2>
+              <div class="celebrate-actions">
+                <button csButton variant="primary" type="button" (click)="solveAnother()">
+                  Solve another cube
+                </button>
+                <button csButton variant="tonal" type="button" (click)="restart()">
+                  Watch again
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (stage(); as s) {
+          <div class="stage-info">
+            <div class="stage-head">
+              <h2>{{ s.label }}</h2>
+              @if (s.caseRef) {
+                <a [routerLink]="caseLink(s.caseRef)" class="case-link">
+                  <cs-badge tone="primary">
+                    {{ stageCase()?.name ?? s.caseRef }}
+                    <cs-icon name="chevron-right" [size]="12" />
+                  </cs-badge>
+                </a>
+              }
+            </div>
+            <p class="text-soft">{{ s.explanation }}</p>
+
+            <div class="chips" aria-label="Stage moves">
+              @for (label of moveLabels(); track $index; let i = $index) {
+                <span
+                  class="chip mono"
+                  [class.done]="i < moveIdx()"
+                  [class.current]="i === moveIdx()"
+                >
+                  {{ label }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="transport">
+          <button
+            csButton
+            variant="ghost"
+            type="button"
+            (click)="prev()"
+            [disabled]="busy() || (stageIdx() === 0 && moveIdx() === 0)"
+            aria-label="Previous move"
+          >
+            <cs-icon name="chevron-left" [size]="20" />
+          </button>
+          <button
+            csButton
+            variant="primary"
+            size="lg"
+            type="button"
+            (click)="togglePlay()"
+            [disabled]="finished()"
+            [attr.aria-label]="playing() ? 'Pause' : 'Play'"
+          >
+            <cs-icon [name]="playing() ? 'pause' : 'play'" [size]="22" />
+          </button>
+          <button
+            csButton
+            variant="tonal"
+            type="button"
+            (click)="next()"
+            [disabled]="busy() || finished()"
+            aria-label="Next move"
+          >
+            Next
+            <cs-icon name="chevron-right" [size]="18" />
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,86 @@
+<div class="container page">
+  @if (algCase(); as c) {
+    <a class="back" [routerLink]="['/algorithms', group().toLowerCase()]">
+      <cs-icon name="arrow-left" [size]="16" />
+      Back to {{ group().toUpperCase() }}
+    </a>
+
+    <div class="layout">
+      <section class="player-panel">
+        <cs-algorithm-player [alg]="playAlg()" [start]="state()" />
+      </section>
+
+      <aside class="info">
+        <header class="head">
+          <h1>{{ c.name }}</h1>
+          <div class="head-actions">
+            <button
+              csButton
+              [variant]="progress.isFavorite(c.id) ? 'primary' : 'tonal'"
+              size="sm"
+              type="button"
+              (click)="progress.toggleFavorite(c.id)"
+              [attr.aria-pressed]="progress.isFavorite(c.id)"
+            >
+              <cs-icon name="heart" [size]="16" />
+              {{ progress.isFavorite(c.id) ? 'Favorited' : 'Favorite' }}
+            </button>
+            <button csButton variant="tonal" size="sm" type="button"
+                    (click)="progress.cycleCaseStatus(c.id)">
+              <cs-icon name="check" [size]="16" />
+              {{ status() ?? 'Mark learning' }}
+            </button>
+          </div>
+        </header>
+
+        <div class="tags">
+          <cs-badge tone="primary">{{ c.subgroup }}</cs-badge>
+          @if (c.probability) {
+            <cs-badge>{{ c.probability }}</cs-badge>
+          }
+        </div>
+
+        <div class="diagram">
+          <cs-case-diagram
+            [cube]="state()!"
+            [mode]="diagramMode()"
+            [dim]="group().toLowerCase() === 'oll'"
+            [label]="c.name"
+          />
+        </div>
+
+        <dl>
+          <dt>Algorithm</dt>
+          <dd class="mono">{{ c.moves }}</dd>
+
+          @if (c.recognition) {
+            <dt>How to spot it</dt>
+            <dd>{{ c.recognition }}</dd>
+          }
+
+          @if (c.alternatives?.length) {
+            <dt>Alternatives</dt>
+            @for (alt of c.alternatives; track alt) {
+              <dd class="mono">{{ alt }}</dd>
+            }
+          }
+        </dl>
+
+        @if (mirror(); as m) {
+          <a
+            csButton
+            variant="ghost"
+            size="sm"
+            [routerLink]="['/algorithms', group().toLowerCase(), m.id]"
+          >
+            Mirror case: {{ m.name }}
+            <cs-icon name="chevron-right" [size]="16" />
+          </a>
+        }
+      </aside>
+    </div>
+  } @else {
+    <h1>Case not found</h1>
+    <a csButton variant="primary" routerLink="/algorithms">Back to library</a>
+  }
+</div>

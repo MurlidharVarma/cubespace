@@ -1,0 +1,206 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+// ---- Brand ----
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 3px;
+  transform: rotate(-6deg);
+
+  span {
+    border-radius: 3px;
+  }
+
+  span:nth-child(1) {
+    background: var(--cube-green);
+  }
+
+  span:nth-child(2) {
+    background: var(--cube-red);
+  }
+
+  span:nth-child(3) {
+    background: var(--cube-yellow);
+  }
+
+  span:nth-child(4) {
+    background: var(--cube-blue);
+  }
+}
+
+.brand-name {
+  background: var(--cs-gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+// ---- Desktop rail ----
+.rail {
+  display: none;
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--shell-rail-width);
+  padding: var(--sp-5) var(--sp-4);
+  flex-direction: column;
+  gap: var(--sp-6);
+  border-inline-end: 1px solid var(--cs-border);
+  background: color-mix(in srgb, var(--cs-bg-elevated) 65%, transparent);
+  backdrop-filter: blur(14px);
+  z-index: 10;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+}
+
+.rail-nav a,
+.rail-footer a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-radius: var(--radius-md);
+  color: var(--cs-text-soft);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+
+  &:hover {
+    background: var(--cs-surface-hover);
+    color: var(--cs-text);
+  }
+
+  &.active {
+    background: var(--cs-primary-soft);
+    color: var(--cs-primary);
+  }
+}
+
+// ---- Mobile top bar ----
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--sp-3) + env(safe-area-inset-top)) var(--sp-4) var(--sp-3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--cs-bg) 80%, transparent);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--cs-border);
+}
+
+.topbar-settings {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--cs-text-soft);
+
+  &:hover {
+    background: var(--cs-surface-hover);
+  }
+}
+
+// ---- Content ----
+.content {
+  flex: 1;
+  padding-block-end: calc(var(--shell-tabbar-height) + env(safe-area-inset-bottom) + var(--sp-4));
+}
+
+// ---- Mobile bottom tabs ----
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-block-end: env(safe-area-inset-bottom);
+  height: calc(var(--shell-tabbar-height) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--cs-bg-elevated) 88%, transparent);
+  backdrop-filter: blur(16px);
+  border-block-start: 1px solid var(--cs-border);
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--cs-text-faint);
+
+    &.active {
+      color: var(--cs-primary);
+    }
+  }
+}
+
+// ---- Update toast ----
+.update-toast {
+  position: fixed;
+  bottom: calc(var(--shell-tabbar-height) + env(safe-area-inset-bottom) + var(--sp-4));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--cs-bg-elevated);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--radius-full);
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .update-toast {
+    bottom: var(--sp-5);
+  }
+}
+
+// ---- Desktop layout ----
+@media (min-width: 900px) {
+  .rail {
+    display: flex;
+  }
+
+  .topbar,
+  .tabbar {
+    display: none;
+  }
+
+  .content {
+    margin-inline-start: var(--shell-rail-width);
+    padding-block-end: var(--sp-6);
+  }
+}

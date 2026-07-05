@@ -1,0 +1,57 @@
+<div class="container page">
+  <header class="page-header">
+    <h1>Learn</h1>
+    <p class="text-soft">Pick your path — everything is interactive and in 3D.</p>
+  </header>
+
+  <div class="top-grid">
+    <a routerLink="/learn/notation">
+      <cs-card [interactive]="true">
+        <cs-icon name="learn" [size]="26" class="card-icon" />
+        <h3>Cube notation</h3>
+        <p class="text-soft">U, R, F… learn every turn symbol by watching the cube perform it.</p>
+      </cs-card>
+    </a>
+    <a routerLink="/algorithms">
+      <cs-card [interactive]="true">
+        <cs-icon name="grid" [size]="26" class="card-icon" />
+        <h3>CFOP method</h3>
+        <p class="text-soft">Ready for speed? The full F2L, OLL and PLL library awaits.</p>
+        <cs-badge>Intermediate</cs-badge>
+      </cs-card>
+    </a>
+  </div>
+
+  <section class="beginner">
+    <div class="beginner-head">
+      <div>
+        <h2>Beginner method</h2>
+        <p class="text-soft">Solve your first cube in 7 friendly steps — layer by layer.</p>
+      </div>
+      <cs-progress-ring [value]="donePercent()" [size]="52">
+        {{ doneCount() }}/{{ lessons.length }}
+      </cs-progress-ring>
+    </div>
+
+    <ol class="lessons">
+      @for (lesson of lessons; track lesson.id) {
+        <li>
+          <a class="lesson" [routerLink]="['/learn/beginner', lesson.order]">
+            <span class="num" [class.done]="progress.lessonsDone().has(lesson.id)">
+              @if (progress.lessonsDone().has(lesson.id)) {
+                <cs-icon name="check" [size]="16" />
+              } @else {
+                {{ lesson.order }}
+              }
+            </span>
+            <span class="text">
+              <span class="title">{{ lesson.title }}</span>
+              <span class="goal text-soft">{{ lesson.goal }}</span>
+            </span>
+            <cs-icon name="chevron-right" [size]="18" class="chev" />
+          </a>
+        </li>
+      }
+    </ol>
+  </section>
+</div>

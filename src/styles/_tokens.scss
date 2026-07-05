@@ -1,0 +1,85 @@
+// CubeSpace design tokens.
+// All colors flow through CSS custom properties so themes and the 3D viewer
+// share a single palette. Dark is the default "space" theme; light adapts
+// automatically via light-dark().
+
+:root {
+  color-scheme: dark light;
+
+  // ---- Brand ----
+  --cs-primary: #7c5cff;
+  --cs-primary-strong: #6947f0;
+  --cs-primary-soft: light-dark(#ece7ff, #2a2454);
+  --cs-accent: #22d3ee;
+  --cs-gradient-brand: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+
+  // ---- Surfaces ----
+  --cs-bg: light-dark(#f5f6fb, #0b0e1a);
+  --cs-bg-elevated: light-dark(#ffffff, #141930);
+  --cs-surface: light-dark(#ffffff, #171c36);
+  --cs-surface-hover: light-dark(#f0f1f8, #1d2342);
+  --cs-border: light-dark(#e3e5f0, #262d52);
+  --cs-backdrop: light-dark(rgb(20 22 40 / 40%), rgb(4 6 14 / 65%));
+
+  // ---- Text ----
+  --cs-text: light-dark(#171a2c, #eef0ff);
+  --cs-text-soft: light-dark(#5a5f7a, #9aa1c7);
+  --cs-text-faint: light-dark(#8b90ab, #6a719c);
+  --cs-text-on-primary: #ffffff;
+
+  // ---- Status ----
+  --cs-success: #2fbf71;
+  --cs-warning: #f5a623;
+  --cs-danger: #e5484d;
+
+  // ---- Cube sticker colors (U D F B R L) ----
+  --cube-white: #f5f6f7;
+  --cube-yellow: #ffd500;
+  --cube-green: #009b48;
+  --cube-blue: #0a55c4;
+  --cube-red: #dc422f;
+  --cube-orange: #ff7a00;
+  --cube-body: #10121a;
+
+  // ---- Spacing (4px base) ----
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  // ---- Radius ----
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  // ---- Elevation ----
+  --shadow-sm: 0 1px 3px rgb(5 8 20 / 25%);
+  --shadow-md: 0 6px 18px rgb(5 8 20 / 30%);
+  --shadow-lg: 0 16px 44px rgb(5 8 20 / 40%);
+
+  // ---- Motion ----
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-slow: 420ms;
+
+  // ---- Layout ----
+  --shell-rail-width: 232px;
+  --shell-tabbar-height: 64px;
+  --content-max-width: 1120px;
+}
+
+// Explicit theme override (Settings can set data-theme on <html>).
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

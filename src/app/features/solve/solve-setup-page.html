@@ -1,0 +1,78 @@
+<div class="container page">
+  <header>
+    <h1>Solve your cube</h1>
+    <p class="text-soft">
+      Paint your cube's colors onto the net below — hold your cube with the
+      <strong>white center facing up</strong> and the <strong>green center facing you</strong>.
+      Or scan it with the camera instead.
+    </p>
+  </header>
+
+  <div class="layout">
+    <section class="editor">
+      <cs-net-editor [(facelets)]="facelets" />
+
+      <div class="editor-actions">
+        <button csButton variant="ghost" size="sm" type="button" (click)="reset()">
+          Reset
+        </button>
+        <button csButton variant="tonal" size="sm" type="button" (click)="scramble()">
+          <cs-icon name="sparkle" [size]="16" />
+          Random scramble
+        </button>
+        <a csButton variant="tonal" size="sm" routerLink="/ar">
+          <cs-icon name="camera" [size]="16" />
+          Scan with camera
+        </a>
+      </div>
+
+      @if (!validation().ok) {
+        <cs-badge tone="danger">{{ validation().reason }}</cs-badge>
+      } @else if (isSolvedState()) {
+        <cs-badge>Already solved — scramble it or paint your own cube.</cs-badge>
+      } @else {
+        <cs-badge tone="success">Looks like a real cube — ready to solve!</cs-badge>
+      }
+    </section>
+
+    <aside class="method">
+      <h2>How should we guide you?</h2>
+
+      <button type="button" class="method-card" (click)="setMethod('lbl')">
+        <cs-card [interactive]="true" [class.selected]="method() === 'lbl'">
+          <h3>Beginner method</h3>
+          <p class="text-soft">
+            Layer by layer, with friendly repeatable moves. Perfect for your first solves.
+          </p>
+          <cs-badge tone="primary">Recommended for learning</cs-badge>
+        </cs-card>
+      </button>
+
+      <button type="button" class="method-card" (click)="setMethod('cfop')">
+        <cs-card [interactive]="true" [class.selected]="method() === 'cfop'">
+          <h3>CFOP</h3>
+          <p class="text-soft">
+            Cross, F2L, OLL, PLL — the speedcuber's method, linked to the algorithm library.
+          </p>
+          <cs-badge>Intermediate</cs-badge>
+        </cs-card>
+      </button>
+
+      <button
+        csButton
+        variant="primary"
+        size="lg"
+        type="button"
+        (click)="start()"
+        [disabled]="!validation().ok || isSolvedState()"
+      >
+        Start the walkthrough
+        <cs-icon name="chevron-right" [size]="18" />
+      </button>
+
+      @if (error()) {
+        <cs-badge tone="danger">{{ error() }}</cs-badge>
+      }
+    </aside>
+  </div>
+</div>

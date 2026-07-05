@@ -1,0 +1,55 @@
+<section class="hero container">
+  <div class="hero-copy">
+    <cs-badge tone="primary">
+      <cs-icon name="sparkle" [size]="14" />
+      Interactive 3D learning
+    </cs-badge>
+    <h1>Master the cube,<br />one turn at a time.</h1>
+    <p class="text-soft">
+      Learn Rubik’s cube algorithms in stunning 3D — from your very first solve to full CFOP.
+      Then point your camera at a scrambled cube and let CubeSpace guide your hands, live.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/learn" csButton variant="primary" size="lg">Start learning</a>
+      <a routerLink="/ar" csButton variant="tonal" size="lg">
+        <cs-icon name="camera" [size]="20" />
+        Scan &amp; solve
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-cube" aria-hidden="true">
+    <cs-cube-viewer [cube]="solvedCube" [autoRotate]="true" />
+  </div>
+</section>
+
+<section class="features container">
+  <a routerLink="/learn">
+    <cs-card [interactive]="true">
+      <cs-icon name="learn" [size]="28" class="feature-icon" />
+      <h3>Learn step by step</h3>
+      <p class="text-soft">
+        Beginner-friendly lessons with animated 3D demonstrations — no experience needed.
+      </p>
+    </cs-card>
+  </a>
+  <a routerLink="/algorithms">
+    <cs-card [interactive]="true">
+      <cs-icon name="grid" [size]="28" class="feature-icon" />
+      <h3>Full CFOP library</h3>
+      <p class="text-soft">
+        All 41 F2L, 57 OLL and 21 PLL cases — play, pause and scrub every single turn.
+      </p>
+    </cs-card>
+  </a>
+  <a routerLink="/ar">
+    <cs-card [interactive]="true">
+      <cs-icon name="camera" [size]="28" class="feature-icon" />
+      <h3>AR solve assistant</h3>
+      <p class="text-soft">
+        Scan your cube with the camera and follow live 3D arrows until it’s solved. Your
+        background stays private.
+      </p>
+    </cs-card>
+  </a>
+</section>

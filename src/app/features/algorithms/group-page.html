@@ -1,0 +1,69 @@
+<div class="container page">
+  <header class="head">
+    <div>
+      <h1>{{ groupName() }}</h1>
+      <p class="text-soft">{{ filtered().length }} of {{ cases().length }} cases</p>
+    </div>
+    <input
+      class="search"
+      type="search"
+      placeholder="Search name, number or moves…"
+      [value]="query()"
+      (input)="onSearch($event)"
+      aria-label="Search cases"
+    />
+  </header>
+
+  <div class="subgroups" role="group" aria-label="Filter by subgroup">
+    @for (sub of subgroups(); track sub) {
+      <button
+        type="button"
+        class="subgroup"
+        [class.active]="activeSubgroup() === sub"
+        (click)="toggleSubgroup(sub)"
+      >
+        {{ sub }}
+      </button>
+    }
+  </div>
+
+  <div class="grid">
+    @for (c of filtered(); track c.id) {
+      <a class="case" [routerLink]="['/algorithms', group().toLowerCase(), c.id]">
+        <div class="diagram">
+          <cs-case-diagram
+            [cube]="stateOf(c)"
+            [mode]="diagramMode()"
+            [dim]="group().toLowerCase() === 'oll'"
+            [label]="c.name"
+          />
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>{{ c.name }}</h3>
+            <button
+              type="button"
+              class="fav"
+              [class.on]="progress.isFavorite(c.id)"
+              (click)="toggleFavorite($event, c.id)"
+              [attr.aria-label]="
+                (progress.isFavorite(c.id) ? 'Unfavorite ' : 'Favorite ') + c.name
+              "
+              [attr.aria-pressed]="progress.isFavorite(c.id)"
+            >
+              <cs-icon name="heart" [size]="17" />
+            </button>
+          </div>
+          <p class="mono moves">{{ c.moves }}</p>
+          @if (progress.caseStatus(c.id); as status) {
+            <cs-badge [tone]="status === 'learned' ? 'success' : 'warning'">
+              {{ status }}
+            </cs-badge>
+          }
+        </div>
+      </a>
+    } @empty {
+      <p class="text-soft">No cases match your search.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,141 @@
+.page {
+  padding-block: var(--sp-6);
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.layout {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.viewer-panel {
+  display: grid;
+  gap: var(--sp-2);
+  position: sticky;
+  top: var(--sp-4);
+}
+
+.viewer {
+  aspect-ratio: 1;
+  max-height: 380px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--cs-border);
+  background:
+    radial-gradient(70% 70% at 50% 40%, rgb(124 92 255 / 10%), transparent 75%),
+    var(--cs-surface);
+  overflow: hidden;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.last {
+  font-size: var(--text-sm);
+  color: var(--cs-text-soft);
+}
+
+.reference {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.modifiers {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.mod {
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  color: var(--cs-text-soft);
+  border-radius: var(--radius-full);
+  padding: 0.35rem 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mod.active {
+  background: var(--cs-primary-soft);
+  border-color: var(--cs-primary);
+  color: var(--cs-primary);
+}
+
+section {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+section h2 {
+  font-size: var(--text-lg);
+}
+
+.moves {
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+.move {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'symbol name'
+    'symbol desc';
+  column-gap: var(--sp-3);
+  align-items: center;
+  text-align: start;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-snap);
+}
+
+.move:hover {
+  border-color: var(--cs-primary);
+}
+
+.move:active {
+  transform: scale(0.98);
+}
+
+.symbol {
+  grid-area: symbol;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.desc {
+  grid-area: desc;
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(300px, 420px) 1fr;
+  }
+}

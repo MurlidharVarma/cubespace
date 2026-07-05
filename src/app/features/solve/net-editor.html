@@ -1,0 +1,40 @@
+<div class="palette" role="radiogroup" aria-label="Paint color">
+  @for (v of colorVars; track $index; let i = $index) {
+    <button
+      type="button"
+      class="swatch"
+      role="radio"
+      [attr.aria-checked]="palette() === i"
+      [class.active]="palette() === i"
+      [style.background]="v"
+      (click)="pick(i)"
+      [attr.aria-label]="'Paint with ' + colorNames[i]"
+    >
+      <span class="count" [class.full]="counts()[i] === 9">{{ counts()[i] }}</span>
+    </button>
+  }
+</div>
+
+<div class="net" role="group" aria-label="Cube net editor">
+  @for (f of faces(); track f.face) {
+    <div
+      class="face"
+      [style.grid-row]="f.block[0] + 1"
+      [style.grid-column]="f.block[1] + 1"
+    >
+      @for (s of f.stickers; track s.index) {
+        <button
+          type="button"
+          class="sticker"
+          [class.center]="s.isCenter"
+          [style.background]="colorVars[s.color]"
+          [disabled]="s.isCenter || disabled()"
+          (click)="paint(s.index)"
+          [attr.aria-label]="
+            f.face + ' sticker ' + (s.index % 9 + 1) + ': ' + colorNames[s.color]
+          "
+        ></button>
+      }
+    </div>
+  }
+</div>

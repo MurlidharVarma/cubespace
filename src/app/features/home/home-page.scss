@@ -1,0 +1,76 @@
+.hero {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+  padding-block: var(--sp-7);
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: center;
+  max-width: 34rem;
+}
+
+.hero-copy h1 {
+  font-size: var(--text-hero);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-start: var(--sp-2);
+}
+
+// ---- Three.js hero cube ----
+.hero-cube {
+  width: min(78vw, 380px);
+  aspect-ratio: 1;
+}
+
+// ---- Feature cards ----
+.features {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 1fr;
+  padding-block-end: var(--sp-7);
+}
+
+.features cs-card {
+  height: 100%;
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: start;
+}
+
+.feature-icon {
+  color: var(--cs-primary);
+  margin-block-end: var(--sp-1);
+}
+
+@media (min-width: 720px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    text-align: start;
+    justify-items: start;
+  }
+
+  .hero-copy {
+    justify-items: start;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}

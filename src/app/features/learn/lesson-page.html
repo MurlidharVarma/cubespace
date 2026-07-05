@@ -1,0 +1,73 @@
+<div class="container page">
+  @if (lesson(); as l) {
+    <cs-stepper [steps]="stepLabels" [current]="order() - 1" (stepSelected)="goTo($event + 1)" />
+
+    <header class="head">
+      <p class="kicker">Beginner method · Step {{ l.order }} of {{ stepLabels.length }}</p>
+      <h1>{{ l.title }}</h1>
+      <p class="goal">
+        <cs-icon name="sparkle" [size]="16" />
+        Goal: {{ l.goal }}
+      </p>
+    </header>
+
+    <section class="body">
+      @for (paragraph of l.body; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </section>
+
+    @for (demo of l.demos; track $index) {
+      <section class="demo">
+        <h2>{{ demo.caption }}</h2>
+        <cs-algorithm-player [alg]="demo.alg" [setup]="demoSetup(demo.alg, demo.setup)" />
+      </section>
+    }
+
+    @if (l.practiceScrambles?.length) {
+      <section class="practice">
+        <h2>Practice on your cube</h2>
+        <p class="text-soft">
+          Scramble a solved cube with one of these, then try the step yourself:
+        </p>
+        <div class="scrambles">
+          @for (s of l.practiceScrambles; track s) {
+            <code class="mono">{{ s }}</code>
+          }
+        </div>
+      </section>
+    }
+
+    <footer class="foot">
+      <button
+        csButton
+        [variant]="isDone() ? 'primary' : 'tonal'"
+        type="button"
+        (click)="toggleDone()"
+      >
+        <cs-icon name="check" [size]="18" />
+        {{ isDone() ? 'Completed!' : 'Mark as complete' }}
+      </button>
+
+      <div class="nav">
+        @if (order() > 1) {
+          <a csButton variant="ghost" [routerLink]="['/learn/beginner', order() - 1]">
+            <cs-icon name="chevron-left" [size]="16" />
+            Previous
+          </a>
+        }
+        @if (order() < stepLabels.length) {
+          <a csButton variant="primary" [routerLink]="['/learn/beginner', order() + 1]">
+            Next step
+            <cs-icon name="chevron-right" [size]="16" />
+          </a>
+        } @else {
+          <a csButton variant="primary" routerLink="/algorithms">
+            Ready for CFOP
+            <cs-icon name="chevron-right" [size]="16" />
+          </a>
+        }
+      </div>
+    </footer>
+  }
+</div>

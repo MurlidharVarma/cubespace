@@ -1,0 +1,292 @@
+<div class="container page">
+  <!-- ================= Intro ================= -->
+  @if (mode() === 'intro') {
+    <header>
+      <h1>AR solve assistant</h1>
+      <p class="text-soft">
+        Scan your cube with the camera, then follow live arrows until it clicks into place —
+        solved.
+      </p>
+    </header>
+
+    <div class="intro-grid">
+      <cs-card>
+        <cs-icon name="camera" [size]="26" class="card-icon" />
+        <h3>1 · Scan</h3>
+        <p class="text-soft">Show all six faces to the camera — a few seconds each.</p>
+      </cs-card>
+      <cs-card>
+        <cs-icon name="cube" [size]="26" class="card-icon" />
+        <h3>2 · Follow</h3>
+        <p class="text-soft">Big 3D arrows show every turn. The app notices when you did it.</p>
+      </cs-card>
+      <cs-card>
+        <cs-icon name="check" [size]="26" class="card-icon" />
+        <h3>3 · Solved</h3>
+        <p class="text-soft">Learn while you go — every step links to its lesson.</p>
+      </cs-card>
+    </div>
+
+    <cs-card class="privacy">
+      <h3>🔒 Your camera stays private</h3>
+      <p class="text-soft">
+        Only the cube is ever shown on screen — everything else is blacked out, and no video
+        leaves your device. Ever.
+      </p>
+    </cs-card>
+
+    @if (camera.status() === 'denied') {
+      <cs-badge tone="danger">
+        Camera access was denied. Allow camera access in your browser settings and try again —
+        or enter your cube manually instead.
+      </cs-badge>
+    } @else if (camera.status() === 'unavailable') {
+      <cs-badge tone="warning">
+        No camera found on this device. You can still enter your cube manually.
+      </cs-badge>
+    }
+
+    <div class="intro-actions">
+      <button csButton variant="primary" size="lg" type="button" (click)="begin()">
+        <cs-icon name="camera" [size]="20" />
+        Start scanning
+      </button>
+      <a csButton variant="tonal" size="lg" routerLink="/solve">Enter colors manually</a>
+    </div>
+  }
+
+  <!-- ================= Camera stage (scan + guide) ================= -->
+  @if (mode() === 'scanning' || mode() === 'guiding') {
+    <div class="camera-stage" [class.flash]="capturedFlash()">
+      <canvas #display class="display"></canvas>
+      @if (mode() === 'guiding') {
+        <cs-ar-arrow [move]="currentMove()" [region]="overlayRegion()" />
+      }
+      @if (mode() === 'scanning') {
+        <div class="reticle" aria-hidden="true">
+          <div class="reticle-grid">
+            @for (i of [0, 1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+              <span></span>
+            }
+          </div>
+        </div>
+      }
+      <div class="privacy-pill">
+        <cs-icon name="check" [size]="12" />
+        Background hidden
+      </div>
+      @if (camera.torchAvailable()) {
+        <button
+          type="button"
+          class="torch"
+          (click)="camera.toggleTorch()"
+          [class.on]="camera.torchOn()"
+          aria-label="Toggle flashlight"
+        >
+          <cs-icon name="sparkle" [size]="18" />
+        </button>
+      }
+    </div>
+  }
+
+  <!-- ================= Scan HUD ================= -->
+  @if (mode() === 'scanning') {
+    <div class="scan-hud">
+      <div class="scan-progress">
+        @for (f of ['F', 'R', 'B', 'L', 'U', 'D']; track f; let i = $index) {
+          <span class="scan-dot" [class.done]="i < faceIdx()" [class.active]="i === faceIdx()">
+            {{ f }}
+          </span>
+        }
+      </div>
+      <h2>Face {{ faceIdx() + 1 }} of 6 — {{ scanFace().color }}</h2>
+      <p class="text-soft">{{ scanFace().instruction }}</p>
+
+      @if (pendingFace(); as captured) {
+        <!-- Per-face confirmation: show exactly what the camera read. -->
+        <div class="face-preview" role="img" aria-label="Captured face colors">
+          @for (p of captured; track $index) {
+            <span class="face-swatch" [style.background]="swatch(p)"></span>
+          }
+        </div>
+        <p class="text-soft">Do these colors match the face you're showing?</p>
+        <div class="confirm-actions">
+          <button csButton variant="ghost" type="button" (click)="retakeFace()">
+            Retake
+          </button>
+          <button csButton variant="primary" type="button" (click)="confirmFace()">
+            <cs-icon name="check" [size]="16" />
+            Use this face
+          </button>
+        </div>
+      } @else {
+        @if (livePatches(); as live) {
+          <div class="face-preview live" aria-hidden="true">
+            @for (p of live; track $index) {
+              <span class="face-swatch" [style.background]="swatch(p)"></span>
+            }
+          </div>
+        }
+        <p class="text-faint">
+          Line the face up with the grid — the preview shows what the camera sees.
+        </p>
+        <button
+          csButton
+          variant="primary"
+          size="lg"
+          type="button"
+          (click)="captureNow()"
+          [class.steady]="steady()"
+        >
+          <cs-icon name="camera" [size]="18" />
+          Capture this face
+        </button>
+        @if (!steady()) {
+          <p class="text-faint steady-hint">Hold a little steadier for a clean read…</p>
+        }
+      }
+    </div>
+  }
+
+  <!-- ================= Review ================= -->
+  @if (mode() === 'review') {
+    <header>
+      <h1>Check the scan</h1>
+      <p class="text-soft">
+        This is what the camera read. Tap any sticker that looks wrong, then continue.
+      </p>
+    </header>
+    @if (reviewError()) {
+      <cs-badge tone="danger">{{ reviewError() }}</cs-badge>
+    } @else if (reviewValidation().ok) {
+      <cs-badge tone="success">Scan looks perfect!</cs-badge>
+    } @else {
+      <cs-badge tone="danger">{{ reviewValidation().reason }}</cs-badge>
+    }
+    <cs-net-editor [(facelets)]="reviewFacelets" />
+    <div class="review-actions">
+      <button csButton variant="ghost" type="button" (click)="rescan()">Scan again</button>
+      <button
+        csButton
+        variant="primary"
+        type="button"
+        (click)="confirmScan()"
+        [disabled]="!reviewValidation().ok"
+      >
+        Looks right — continue
+        <cs-icon name="chevron-right" [size]="16" />
+      </button>
+    </div>
+  }
+
+  <!-- ================= Method pick ================= -->
+  @if (mode() === 'method') {
+    <header>
+      <h1>How should we guide you?</h1>
+    </header>
+    <div class="method-grid">
+      <button type="button" class="method-card" (click)="startGuidance('lbl')">
+        <cs-card [interactive]="true">
+          <h3>Beginner method</h3>
+          <p class="text-soft">Layer by layer — perfect for learning as you turn.</p>
+          <cs-badge tone="primary">Recommended</cs-badge>
+        </cs-card>
+      </button>
+      <button type="button" class="method-card" (click)="startGuidance('cfop')">
+        <cs-card [interactive]="true">
+          <h3>CFOP</h3>
+          <p class="text-soft">Cross · F2L · OLL · PLL, linked to the algorithm library.</p>
+          <cs-badge>Intermediate</cs-badge>
+        </cs-card>
+      </button>
+    </div>
+  }
+
+  <!-- ================= Guidance HUD ================= -->
+  @if (mode() === 'guiding') {
+    <div class="guide-hud">
+      <div class="guide-top">
+        <div class="stage-block">
+          <p class="kicker">{{ stage()?.label }}</p>
+          @if (stageCaseName()) {
+            <cs-badge tone="primary">{{ stageCaseName() }}</cs-badge>
+          }
+          <p class="text-soft explanation">{{ stage()?.explanation }}</p>
+        </div>
+        <cs-progress-ring [value]="progress()" [size]="52">
+          {{ movesDone() }}/{{ totalMoves() }}
+        </cs-progress-ring>
+      </div>
+
+      <p class="hold-hint text-faint">Hold: white face down · green facing you</p>
+
+      @if (isRotationMove()) {
+        <cs-badge tone="warning">
+          Rotate the whole cube ({{ currentMoveLabel() }}) — no layer turn.
+        </cs-badge>
+      }
+
+      <div class="chips" aria-label="Stage moves">
+        @for (label of moveLabels(); track $index; let i = $index) {
+          <span
+            class="chip mono"
+            [class.done]="i < moveIdx()"
+            [class.current]="i === moveIdx()"
+          >
+            {{ label }}
+          </span>
+        }
+      </div>
+
+      @if (mismatch()) {
+        <div class="mismatch">
+          <cs-badge tone="danger">That looks off — did a turn go the wrong way?</cs-badge>
+          <div class="mismatch-actions">
+            <button csButton variant="tonal" size="sm" type="button" (click)="undo()">
+              Step back
+            </button>
+            <button csButton variant="ghost" size="sm" type="button" (click)="rescan()">
+              Re-scan cube
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="guide-controls">
+        <div class="ghost">
+          <cs-cube-viewer [cube]="ghostState()" [interactive]="false" />
+        </div>
+        <button csButton variant="primary" size="lg" type="button" (click)="advance()">
+          {{ currentMoveLabel() ? 'Did it — next' : 'Next stage' }}
+          <cs-icon name="chevron-right" [size]="18" />
+        </button>
+        <button
+          csButton
+          [variant]="autoAdvance() ? 'tonal' : 'ghost'"
+          size="sm"
+          type="button"
+          (click)="toggleAuto()"
+          [attr.aria-pressed]="autoAdvance()"
+        >
+          Auto-detect {{ autoAdvance() ? 'on' : 'off' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- ================= Done ================= -->
+  @if (mode() === 'done') {
+    <div class="done">
+      <h1>Solved! 🎉</h1>
+      <p class="text-soft">That cube didn't stand a chance. Want to get faster?</p>
+      <div class="done-actions">
+        <a csButton variant="primary" size="lg" routerLink="/algorithms">
+          Explore the algorithm library
+        </a>
+        <button csButton variant="tonal" size="lg" type="button" (click)="finish()">
+          Done for now
+        </button>
+      </div>
+    </div>
+  }
+</div>

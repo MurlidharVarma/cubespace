@@ -1,0 +1,83 @@
+.page {
+  padding-block: var(--sp-6);
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 760px;
+}
+
+.head {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.kicker {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cs-primary);
+}
+
+.goal {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--cs-accent);
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--text-md);
+  color: var(--cs-text-soft);
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+.demo {
+  display: grid;
+  gap: var(--sp-3);
+
+  h2 {
+    font-size: var(--text-md);
+    color: var(--cs-text-soft);
+    font-weight: 600;
+  }
+}
+
+.practice {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.scrambles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.scrambles code {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  font-size: var(--text-sm);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+  border-block-start: 1px solid var(--cs-border);
+  padding-block-start: var(--sp-4);
+}
+
+.nav {
+  display: flex;
+  gap: var(--sp-2);
+}

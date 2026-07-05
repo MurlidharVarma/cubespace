@@ -1,0 +1,70 @@
+<div class="container page">
+  <header>
+    <h1>Cube notation</h1>
+    <p class="text-soft">
+      Every algorithm is a sequence of turns written in letters. Tap any move and watch the
+      cube perform it. Add <span class="mono">'</span> for counter-clockwise or
+      <span class="mono">2</span> for a double turn.
+    </p>
+  </header>
+
+  <div class="layout">
+    <div class="viewer-panel">
+      <div class="viewer">
+        <cs-cube-viewer [cube]="state()" />
+      </div>
+      <div class="viewer-bar">
+        <span class="last mono" aria-live="polite">
+          {{ lastMove() ? 'Last move: ' + lastMove() : 'Tap a move to try it' }}
+        </span>
+        <button csButton variant="ghost" size="sm" type="button" (click)="reset()">
+          Reset cube
+        </button>
+      </div>
+    </div>
+
+    <div class="reference">
+      <div class="modifiers" role="group" aria-label="Turn direction">
+        <button
+          type="button"
+          class="mod mono"
+          [class.active]="modifier() === ''"
+          (click)="setModifier('')"
+        >
+          normal
+        </button>
+        @for (m of modifiers; track m.suffix) {
+          <button
+            type="button"
+            class="mod mono"
+            [class.active]="modifier() === m.suffix"
+            (click)="setModifier(m.suffix)"
+            [title]="m.description"
+          >
+            {{ m.suffix }} {{ m.name }}
+          </button>
+        }
+      </div>
+
+      @for (cat of categories; track cat.key) {
+        <section>
+          <h2>{{ cat.label }}</h2>
+          <div class="moves">
+            @for (entry of entriesFor(cat.key); track entry.symbol) {
+              <button
+                type="button"
+                class="move"
+                (click)="play(entry.symbol)"
+                [disabled]="busy()"
+              >
+                <span class="symbol mono">{{ entry.symbol }}{{ modifier() }}</span>
+                <span class="name">{{ entry.name }}</span>
+                <span class="desc text-soft">{{ entry.description }}</span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+.page {
+  padding-block: var(--sp-6);
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.top-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+cs-card {
+  height: 100%;
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: start;
+}
+
+.card-icon {
+  color: var(--cs-primary);
+}
+
+.beginner {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.beginner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-4);
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.lesson:hover {
+  border-color: var(--cs-primary);
+  transform: translateX(3px);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: var(--text-sm);
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+}
+
+.num.done {
+  background: color-mix(in srgb, var(--cs-success) 18%, transparent);
+  color: var(--cs-success);
+}
+
+.text {
+  display: grid;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.goal {
+  font-size: var(--text-sm);
+}
+
+.chev {
+  color: var(--cs-text-faint);
+}
